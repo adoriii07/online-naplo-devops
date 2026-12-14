@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Napló</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Online Napló</h1>
+
+    <div class="note-form">
+
+      <input type="text" id="title" placeholder="Jegyzet címe">
+      
+      <select id="category">
+  <option value="Személyes">Személyes</option>
+  <option value="Tanulás">Tanulás</option>
+  <option value="Munka">Munka</option>
+  <option value="Egyéb">Egyéb</option>
+</select>
+
+      <textarea id="content" placeholder="Jegyzet tartalma"></textarea>
+
+      <button onclick="addNote()">Jegyzet mentése</button>
+    </div>
+            <input
+  type="text"
+  id="search"
+  placeholder="Keresés..."
+  onkeyup="searchNotes()"
+/>
+    <div id="notes"></div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

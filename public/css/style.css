@@ -1,0 +1,84 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to right, #ffd6e7, #fff0f6);
+  margin: 0;
+  padding: 30px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  color: #c2185b;
+  margin-bottom: 30px;
+}
+
+.note-form,
+.note {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.15);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ffc1d6;
+  border-radius: 12px;
+  font-size: 16px;
+  box-sizing: border-box;
+  background: #fffafd;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+button {
+  background: #ff69b4;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #ff4fa3;
+  transform: scale(1.02);
+}
+
+.note h3 {
+  margin-top: 0;
+  color: #c2185b;
+}
+
+.note small {
+  color: #888;
+}
+
+#search {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}

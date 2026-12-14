@@ -1,0 +1,11 @@
+node_modules/
+notes.db
+notes.db-*
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+coverage/
+.env
+.env.*
+npm-debug.log*

@@ -1,0 +1,81 @@
+
+name: Online Naplo CI-CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Forraskod letoltese
+        uses: actions/checkout@v4
+
+      - name: Node.js beallitasa
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Fuggosegek telepitese
+        run: npm ci
+
+      - name: Docker image build
+        run: docker build -t online-naplo:1.0 .
+
+      - name: Automatizalt tesztek
+        run: npm test -- --ci --runInBand
+
+      - name: Biztonsagi ellenorzes
+        run: npm audit --omit=dev
+        continue-on-error: true
+
+      - name: Deploy sandbox kornyezetbe
+        run: |
+          docker run -d \
+            --name online-naplo \
+            -p 127.0.0.1:3000:3000 \
+            -v online-naplo-data:/app/data \
+            online-naplo:1.0
+
+      - name: Health check
+        run: |
+          curl --fail --retry 15 --retry-delay 2 \
+            --retry-connrefused \
+            http://localhost:3000/health
+
+      - name: Uzleti funkcio ellenorzese
+        run: |
+          curl --fail -X POST \
+            http://localhost:3000/api/notes \
+            -H "Content-Type: application/json" \
+            -d '{"title":"CI teszt","category":"Személyes","content":"Automatikus deploy teszt"}'
+
+          curl --fail http://localhost:3000/api/notes \
+            | grep -q "CI teszt"
+
+      - name: Docker image exportalasa
+        run: docker save online-naplo:1.0 -o online-naplo.tar
+
+      - name: Artifact mentese
+        uses: actions/upload-artifact@v4
+        with:
+          name: online-naplo-docker-image
+          path: online-naplo.tar
+          retention-days: 7
+
+      - name: Kontener naploja
+        if: always()
+        run: docker logs online-naplo || true
+
+      - name: Sandbox takaritasa
+        if: always()
+        run: docker rm -f online-naplo || true
